@@ -61,13 +61,14 @@
 	if ($link->connect_errno) {
 	    die('Could not connect: ' . mysqli->connect_error);
 	}
-       $data=$link->query("SELECT name,password,status FROM member where email='{$email}'");
+       $data=$link->query("SELECT name,password,status,recognized FROM member where email='{$email}'");
        if($data -> num_rows > 0){
                  $pass="";
                  while ($row = $data->fetch_row()) {
                              $response["name"]=$row[0];
                              $pass=$row[1];                              
                              $response["status"]=$row[2];
+                             $response["recognized"]=$row[3];
 
                  }
                  

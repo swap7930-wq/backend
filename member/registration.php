@@ -50,7 +50,7 @@ $regex=array('email'=>"/^[a-zA-Z0-9\_\.\+]{2,40}@[a-zA-Z0-9\-]{1,20}\.[A-Za-z0-9
  }
  else{
         $pid=sha1($_POST["email"]);    
-        $response=array("email"=>$_POST["email"],"name"=>$_POST["name"],"pid"=>$pid); 
+        $response=array("email"=>$_POST["email"],"name"=>$_POST["name"],"pid"=>$pid,"recognized"=>0); 
 
 
 	$link = mysqli_connect('localhost', 'jacky', 'kontol666420',"project");
