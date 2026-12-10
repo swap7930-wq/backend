@@ -38,6 +38,7 @@
                   $_SESSION['user_id'] = $googleUserId;
                   $_SESSION['email'] = $email;
                   $_SESSION['name']=$name;
+                  $_SESSION["status"]="1";
 
                   $response=array("email"=>$email,"name"=>$name);
               
@@ -77,6 +78,10 @@
                     $response["pid"]=$id=sha1($email);
                     session_id($id);
                     session_start();
+                    $_SESSION['email'] = $email;
+                    $_SESSION['name']=$response["name"];
+                    $_SESSION["status"]=$response["status"];
+                    $_SESSION["recognized"]=$response["recognized"];
                     print json_encode($response);
                  }
                  else{
